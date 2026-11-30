@@ -5,6 +5,17 @@
     <link>https://github.com/j1mmy2hang/mission-plus</link>
     <language>en</language>
     <item>
+      <title>1.3.0</title>
+      <pubDate>Mon, 30 Nov 2026 17:03:10 -0500</pubDate>
+      <sparkle:version>38</sparkle:version>
+      <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul><li><strong>Hide the close and minimize buttons.</strong> If you close windows with ⌘W and quit apps with ⌘Q, turn off "Show close and minimize buttons" in Preferences. The shortcuts keep working.</li></ul>
+      ]]></description>
+      <enclosure url="https://github.com/j1mmy2hang/mission-plus/releases/download/v1.3.0/MissionPlus-1.3.0.zip" type="application/octet-stream" sparkle:edSignature="ROVkl7l0f008NPD8ujH9mBmQM/KQDFcFauhyQGbfadKhIbVU1c/hd217MBABtP0ReTIH5vV4LJRcb6jaKlrOAw==" length="2217233"/>
+    </item>
+    <item>
       <title>1.2.0</title>
       <pubDate>Tue, 24 Nov 2026 15:57:56 -0500</pubDate>
       <sparkle:version>34</sparkle:version>
