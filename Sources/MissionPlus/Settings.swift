@@ -145,6 +145,10 @@ final class Settings: ObservableObject {
     @Published var overviewIncludes: Set<OverviewInclude> {
         didSet { defaults.set(overviewIncludes.map(\.rawValue), forKey: "overviewIncludes") }
     }
+    /// The close and minimize buttons on the highlighted window. Its shortcuts work either way.
+    @Published var showsButtons: Bool {
+        didSet { defaults.set(showsButtons, forKey: "showsButtons") }
+    }
     @Published var disabledShortcuts: Set<String> {
         didSet { defaults.set(Array(disabledShortcuts), forKey: "disabledShortcuts") }
     }
@@ -157,6 +161,7 @@ final class Settings: ObservableObject {
         showsMenuBarIcon = defaults.object(forKey: "showsMenuBarIcon") as? Bool ?? false
         alwaysShowTitles = defaults.object(forKey: "alwaysShowTitles") as? Bool ?? false
         overviewIncludes = Set((defaults.stringArray(forKey: "overviewIncludes") ?? []).compactMap(OverviewInclude.init))
+        showsButtons = defaults.object(forKey: "showsButtons") as? Bool ?? true
         disabledShortcuts = Set(defaults.stringArray(forKey: "disabledShortcuts") ?? [])
     }
 

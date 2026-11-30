@@ -81,6 +81,10 @@ struct PreferencesView: View {
             }
 
             Section {
+                Toggle("Show close and minimize buttons", isOn: $settings.showsButtons)
+            }
+
+            Section {
                 ForEach(Shortcut.allCases) { shortcut in
                     Toggle(isOn: Binding(get: { settings.isEnabled(shortcut) },
                                          set: { settings.setEnabled(shortcut, $0) })) {

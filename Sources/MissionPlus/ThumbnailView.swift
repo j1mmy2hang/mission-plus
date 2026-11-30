@@ -145,7 +145,7 @@ final class ThumbnailView: NSView {
     private func updateChrome() {
         ring.isHidden = !isHighlighted
         titleLabel.isHidden = !(isHighlighted || showsTitleAlways || isPlaceholder)
-        lights.setShown(isHighlighted)
+        lights.setShown(isHighlighted && Settings.shared.showsButtons)
         needsLayout = true
     }
 

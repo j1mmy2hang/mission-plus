@@ -185,7 +185,7 @@ final class NativeMissionControl {
         let candidates = thumbs.filter { !gone.contains($0.wid) }
         // Keep the current thumbnail while the pointer is on its buttons, which stick out past the corner,
         // or while one of them is held down.
-        if let current = hovered, let fresh = candidates.first(where: { $0.wid == current.wid }),
+        if settings.showsButtons, let current = hovered, let fresh = candidates.first(where: { $0.wid == current.wid }),
            pendingButton != nil || pillRect(for: fresh).contains(p) {
             hovered = fresh
         } else {
@@ -202,7 +202,7 @@ final class NativeMissionControl {
     /// Pushes the hovered thumbnail and the pointer's position over the lights to the overlays.
     private func refreshLights(pointer p: CGPoint) {
         let moving = hovered.map { previousFrames[$0.wid] != $0.frame } ?? false
-        guard let thumb = hovered, !moving, CACurrentMediaTime() >= suppressedUntil else {
+        guard settings.showsButtons, let thumb = hovered, !moving, CACurrentMediaTime() >= suppressedUntil else {
             overlays.forEach { $0.hideLights() }
             return
         }
@@ -255,7 +255,7 @@ final class NativeMissionControl {
         switch type {
         case .leftMouseDown:
             updateHover()
-            if let thumb = hovered {
+            if settings.showsButtons, let thumb = hovered {
                 for kind in TrafficLights.Kind.allCases where buttonRect(kind, for: thumb).contains(event.location) {
                     pendingButton = kind
                     refreshLights(pointer: event.location)
