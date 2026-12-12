@@ -38,7 +38,7 @@ enum Shortcut: String, CaseIterable, Identifiable {
     /// Matches a key-down event against this shortcut.
     func matches(_ event: NSEvent) -> Bool {
         let mods = event.modifierFlags.intersection([.command, .option, .control, .shift])
-        let key = event.charactersIgnoringModifiers?.lowercased()
+        let key = event.latinCharactersIgnoringModifiers?.lowercased()
         switch self {
         case .closeWindow: return mods == .command && key == "w"
         case .minimizeWindow: return mods == .command && key == "m"
@@ -101,7 +101,7 @@ struct HotKeySpec: Codable, Equatable {
         if flags.contains(.option) { carbon |= optionKey; label += "⌥" }
         if flags.contains(.shift) { carbon |= shiftKey; label += "⇧" }
         if flags.contains(.command) { carbon |= cmdKey; label += "⌘" }
-        guard let key = functionKey ?? Self.namedKeys[code] ?? event.charactersIgnoringModifiers?.uppercased(),
+        guard let key = functionKey ?? Self.namedKeys[code] ?? event.latinCharactersIgnoringModifiers?.uppercased(),
               !key.isEmpty else { return nil }
         self.init(keyCode: UInt32(code), modifiers: UInt32(carbon), label: label + key)
     }

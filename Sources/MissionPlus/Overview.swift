@@ -31,7 +31,7 @@ private final class OverviewInputView: NSView {
         if controller?.handleShortcut(event) == true { return true }
         // Text editing keys go straight to the search field, without relying on the app's Edit menu.
         if event.modifierFlags.intersection([.command, .option, .control]) == .command,
-           let action = Self.editActions[event.charactersIgnoringModifiers ?? ""] {
+           let action = Self.editActions[event.latinCharactersIgnoringModifiers ?? ""] {
             return NSApp.sendAction(action, to: nil, from: self)
         }
         return super.performKeyEquivalent(with: event)
