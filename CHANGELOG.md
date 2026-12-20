@@ -6,8 +6,8 @@ update window and the GitHub release, so write it for the people using the app.
 ## 1.3.1
 
 - **Shortcuts work with any keyboard language.** ⌘W, ⌘M, ⌘H and ⌘Q now work in Mission Control
-  while a Korean, Russian, Greek or other non-Latin input source is selected. Thanks to
-  @namil-k for the fix.
+  with every keyboard and input method, including Korean, Chinese, Japanese, Russian, Greek,
+  Hebrew and Arabic. Thanks to @namil-k for the fix.
 
 ## 1.3.0
 
