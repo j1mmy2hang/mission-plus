@@ -3,6 +3,12 @@
 Release notes for each version. `scripts/release.sh` copies a version's section into the
 update window and the GitHub release, so write it for the people using the app.
 
+## 1.3.1
+
+- **Shortcuts work with any keyboard language.** ⌘W, ⌘M, ⌘H and ⌘Q now work in Mission Control
+  while a Korean, Russian, Greek or other non-Latin input source is selected. Thanks to
+  @namil-k for the fix.
+
 ## 1.3.0
 
 - **Hide the close and minimize buttons.** If you close windows with ⌘W and quit apps with ⌘Q,
